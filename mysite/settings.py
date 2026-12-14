@@ -10,10 +10,13 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+os.environ.setdefault('PGSERVICEFILE', str(BASE_DIR / '.pg_service.conf'))
+os.environ.setdefault('PGPASSFILE', str(BASE_DIR / '.my_pgpass'))
 
 
 # Quick-start development settings - unsuitable for production
@@ -37,7 +40,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    "polls",
+    'polls.apps.PollsConfig',
 ]
 
 MIDDLEWARE = [
@@ -78,10 +81,8 @@ DATABASES = {
         'ENGINE': 'django.db.backends.postgresql',
         'OPTIONS': {
             'service': 'my_service',
-            'passfile': '.my_pgpass',
+        },
     },
-
-}
 }
 
 
