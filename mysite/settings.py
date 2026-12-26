@@ -15,8 +15,8 @@ from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
-os.environ.setdefault('PGSERVICEFILE', str(BASE_DIR / '.pg_service.conf'))
-os.environ.setdefault('PGPASSFILE', str(BASE_DIR / '.my_pgpass'))
+os.environ['PGSERVICEFILE'] = str(BASE_DIR / '.pg_service.conf')
+os.environ['PGPASSFILE'] = str(BASE_DIR / '.my_pgpass')
 
 
 # Quick-start development settings - unsuitable for production
@@ -58,7 +58,7 @@ ROOT_URLCONF = 'mysite.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -79,9 +79,13 @@ WSGI_APPLICATION = 'mysite.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
+        'NAME': 'polls_db',
+        'USER': 'admin',
+        'HOST': '127.0.0.1',
+        'PORT': '5432',
         'OPTIONS': {
             'service': 'my_service',
-            'passfile': '.my_pgpass',
+            'passfile': str(BASE_DIR / '.my_pgpass'),
         },
     },
 }
